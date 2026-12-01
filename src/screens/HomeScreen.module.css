@@ -1,0 +1,46 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--foreground-neutral-primary);
+}
+.line1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.highlight,
+.gradient {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.highlight {
+  background-image: linear-gradient(
+    to right,
+    var(--foreground-primary-gradation-highlight-from),
+    var(--foreground-primary-gradation-highlight-to)
+  );
+}
+.gradient {
+  background-image: linear-gradient(
+    to right,
+    var(--foreground-primary-gradation-heading-from),
+    var(--foreground-primary-gradation-heading-via) 50%,
+    var(--foreground-primary-gradation-heading-to)
+  );
+}
+
+.subtext {
+  padding-top: 16px;
+}
+.cards {
+  margin-top: 26px;
+  gap: 12px;
+}
+.refresh {
+  padding-top: 18px;
+}
+.input {
+  padding-top: 34px;
+}

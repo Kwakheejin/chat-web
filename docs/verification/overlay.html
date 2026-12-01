@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Figma overlay check</title>
+    <style>
+      html, body { margin: 0; background: #000; }
+      .stage { position: relative; width: 1440px; height: 1024px; overflow: hidden; }
+      iframe { position: absolute; inset: 0; width: 1440px; height: 1024px; border: 0; background: #fff; }
+      img { position: absolute; inset: 0; width: 1440px; height: 1024px; pointer-events: none; }
+      .diff img { mix-blend-mode: difference; }
+      .figma iframe { visibility: hidden; }
+      .app img { display: none; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Verification helper (not part of the app).
+      Usage: /docs/verification/overlay.html?screen=home|search-default|search-noresult|chat&mode=diff|figma|app
+      mode=diff blends the Figma PNG over the live app with `difference`: identical pixels turn black.
+    -->
+    <div class="stage" id="stage">
+      <iframe id="app"></iframe>
+      <img id="figma" alt="" />
+    </div>
+    <script type="module">
+      const params = new URLSearchParams(location.search);
+      const screen = params.get('screen') || 'home';
+      const mode = params.get('mode') || 'diff';
+      // &theme=dark: run the app in dark mode and compare with figma-dark-*.png
+      const theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+      const prefix = theme === 'dark' ? 'figma-dark-' : 'figma-';
+      const stage = document.getElementById('stage');
+      stage.classList.add(mode);
+      // Optional magnifier: &zoom=3&x=380&y=240 shows the region starting at (x, y) enlarged.
+      const zoom = Number(params.get('zoom') || 1);
+      if (zoom !== 1) {
+        stage.style.transformOrigin = '0 0';
+        stage.style.transform = `scale(${zoom}) translate(${-(params.get('x') || 0)}px, ${-(params.get('y') || 0)}px)`;
+      }
+      document.getElementById('figma').src = `./${prefix}${screen}.png`;
+
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const frame = document.getElementById('app');
+
+      frame.src = '/'; // set after the theme is stored so the app starts in the right mode
+      frame.addEventListener('load', async () => {
+        // re-read so run-audit.js can switch screens without reloading this page
+        const screen = new URLSearchParams(location.search).get('screen') || 'home';
+        document.getElementById('figma').src = `./${prefix}${screen}.png`;
+        const doc = frame.contentDocument;
+        const win = frame.contentWindow;
+        await win.document.fonts.ready;
+        await wait(300);
+        const click = (sel) => doc.querySelector(sel)?.click();
+
+        if (screen.startsWith('search')) click('nav button[aria-label="검색"]');
+        if (screen === 'chat') click('nav button[aria-label="채팅 목록"]');
+        await wait(200);
+
+        if (screen === 'search-noresult') {
+          const pick = async (triggerIndex, label) => {
+            doc.querySelectorAll('form[role=search] [aria-haspopup]')[triggerIndex].click();
+            await wait(100);
+            [...doc.querySelectorAll('[role=option]')].find((o) => o.textContent === label)?.click();
+            await wait(100);
+          };
+          await pick(0, '설비 데이터');
+          await pick(1, '최근 30일');
+          const input = doc.querySelector('input[type=search]');
+          Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set.call(input, '냉각수 펌프 진동 이력');
+          input.dispatchEvent(new win.Event('input', { bubbles: true }));
+          await wait(100);
+          doc.querySelector('form[role=search]').requestSubmit();
+        }
+        await wait(200);
+        doc.activeElement?.blur();
+        document.title = `ready:${screen}:${mode}`;
+      });
+    </script>
+  </body>
+</html>

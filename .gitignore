@@ -1,0 +1,13 @@
+# dependencies / build output
+node_modules/
+dist/
+
+# local tool settings (contains machine-specific paths)
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

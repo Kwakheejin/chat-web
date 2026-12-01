@@ -1,0 +1,123 @@
+/*
+ * Design tokens — Figma Variables (file DPju12snEMCuohSDB6bof1, collection "Semantic").
+ * :root = Light mode, [data-theme="dark"] = Dark mode (docs/dark-mode-variables.md §7).
+ */
+:root {
+  color-scheme: light;
+  /* Surface */
+  --surface-neutral-primary: #f4f6f9;
+  --surface-neutral-secondary: #ffffff;
+  --surface-neutral-tertiary: #f1f4f8;
+  --surface-neutral-strong: #6a6e72;
+  --surface-neutral-inverse: #1a1a1a;
+  --surface-neutral-strong-inverse: #2b3444;
+  --surface-brand-primary: #5b3fe8;
+  --surface-success-primary: #2e7d51;
+
+  /* Foreground */
+  --foreground-neutral-primary: #1c1c1c;
+  --foreground-neutral-secondary: #6a6e72;
+  --foreground-neutral-tertiary: #a2a4a7;
+  --foreground-neutral-inverse: #ffffff;
+  --foreground-primary-gradation-highlight-from: #a13d99;
+  --foreground-primary-gradation-highlight-to: #7042db;
+  --foreground-primary-gradation-heading-from: #121212;
+  --foreground-primary-gradation-heading-via: #241c52;
+  --foreground-primary-gradation-heading-to: #5733eb;
+
+  /* Icon */
+  --icon-neutral-secondary: #6a6e72;
+  --icon-neutral-tertiary: #a2a4a7;
+  --icon-neutral-inverse: #ffffff;
+  --icon-neutral-on-strong: #f1f4f8;
+  --icon-neutral-on-inverse: #ffffff;
+
+  /* Border */
+  --border-neutral-primary: #dae3ef;
+  --border-neutral-secondary: #eaeaea;
+  --border-neutral-strong: #c2cddd;
+
+  /* Spacing */
+  --spacing-scale-05: 5px;
+  --spacing-scale-10: 10px;
+  --spacing-scale-15: 15px;
+  --spacing-scale-20: 20px;
+  --spacing-scale-25: 25px;
+
+  /* Radius */
+  --radius-container-medium: 12px;
+  --radius-control-large: 14px;
+  --radius-control-full: 9999px;
+
+  /* Effect */
+  --elevation-raised-small: 0 1px 3px #00000038;
+
+  /* Typography */
+  --font-family-base: 'Asta Sans', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+
+/* Dark mode — values = Figma Semantic "Dark" mode (aliases to the local "Atomic Dark" collection). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surface */
+  --surface-neutral-primary: #111318; /* DarkGray950 */
+  --surface-neutral-secondary: #1a1d23; /* DarkGray900 */
+  --surface-neutral-tertiary: #252932; /* DarkGray800 */
+  --surface-neutral-strong: #7d828a; /* DarkGray500 */
+  --surface-neutral-inverse: #eceef2; /* DarkGray100 */
+  --surface-neutral-strong-inverse: #64718c; /* DarkSlate500 */
+  --surface-brand-primary: #6a50ee; /* Violet450 */
+  --surface-success-primary: #3fa36b; /* Green500 */
+
+  /* Foreground */
+  --foreground-neutral-primary: #eceef2; /* DarkGray100 */
+  --foreground-neutral-secondary: #a3a8b0; /* DarkGray300 */
+  --foreground-neutral-tertiary: #757a83; /* DarkGray600 */
+  --foreground-neutral-inverse: #ffffff; /* Neutral0 (unchanged) */
+  --foreground-primary-gradation-highlight-from: #d77fcf; /* Magenta300 */
+  --foreground-primary-gradation-highlight-to: #a594ff; /* Violet300 */
+  --foreground-primary-gradation-heading-from: #f4f6f9; /* Blue50 */
+  --foreground-primary-gradation-heading-via: #c9c1ff; /* Violet200 */
+  --foreground-primary-gradation-heading-to: #a594ff; /* Violet300 */
+
+  /* Icon */
+  --icon-neutral-secondary: #a3a8b0; /* DarkGray300 */
+  --icon-neutral-tertiary: #757a83; /* DarkGray600 */
+  --icon-neutral-inverse: #ffffff; /* Neutral0 (unchanged) */
+  --icon-neutral-on-strong: #f1f4f8; /* Blue100 (unchanged) */
+  --icon-neutral-on-inverse: #111318; /* DarkGray950 */
+
+  /* Border */
+  --border-neutral-primary: #2e333d; /* DarkGray700 */
+  --border-neutral-secondary: #23272f; /* DarkGray850 */
+  --border-neutral-strong: #3d4450; /* DarkGray650 */
+
+  /* Effect — decision 5-3 (dark shadow) is still open, so the Light value is kept. */
+}
+
+/* Text styles */
+.text-h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.text-body-md {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.28px;
+}
+.text-body-sm {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.text-label-sm {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}

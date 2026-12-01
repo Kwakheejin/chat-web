@@ -1,0 +1,46 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  width: 76px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-15);
+  padding-top: var(--spacing-scale-25);
+  background: var(--surface-neutral-secondary);
+  border-right: 1px solid var(--border-neutral-secondary);
+}
+
+.logo {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-container-medium);
+}
+.logo svg {
+  display: block;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-15);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control-full);
+  color: var(--icon-neutral-secondary);
+  transition: background-color 0.15s;
+}
+.navItem:hover,
+.active {
+  background: var(--surface-neutral-tertiary);
+}

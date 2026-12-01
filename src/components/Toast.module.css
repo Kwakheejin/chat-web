@@ -1,0 +1,40 @@
+/*
+ * Top centre of the content area (right of the 76px sidebar), level with System Controls.
+ * The bottom is taken by the composer + disclaimer on the chat screen.
+ */
+.region {
+  position: fixed;
+  top: 15px;
+  left: calc(50% + 38px);
+  z-index: 50;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .region {
+    top: 52px; /* below the in-flow System Controls row */
+  }
+}
+
+.toast {
+  padding: var(--spacing-scale-10) var(--spacing-scale-15);
+  border-radius: var(--radius-control-full);
+  background: var(--surface-neutral-inverse);
+  color: var(--icon-neutral-on-inverse); /* text on the inverse surface (decision 5-1) */
+  box-shadow: var(--elevation-raised-small);
+  white-space: nowrap;
+  animation: toast-in 0.18s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

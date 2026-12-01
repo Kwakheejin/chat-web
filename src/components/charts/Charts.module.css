@@ -1,0 +1,172 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  min-width: 0;
+  margin: 0;
+  padding: var(--spacing-scale-15);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+}
+.title {
+  color: var(--foreground-neutral-primary);
+}
+.subtitle {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--border-neutral-secondary);
+  stroke-width: 1;
+}
+.bar {
+  fill: var(--icon-neutral-tertiary);
+}
+.barHighlight {
+  fill: var(--surface-brand-primary);
+}
+.axis {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--foreground-neutral-tertiary);
+}
+.valueLabel {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--foreground-primary-gradation-heading-to);
+}
+.center {
+  font-size: 14px;
+  letter-spacing: -0.28px;
+  fill: var(--foreground-neutral-primary);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Donut */
+.donutWrap {
+  position: relative;
+}
+.donutLegend {
+  position: absolute;
+  top: 19px;
+  left: 51.3%; /* 175 / 341 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Narrow screens: legend moves under the donut (decision 5-2). */
+.stacked .donutLegend {
+  position: static;
+  width: fit-content;
+  margin: var(--spacing-scale-10) auto 0;
+}
+.donutLegend li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  white-space: nowrap;
+}
+.legendLabel {
+  color: var(--foreground-neutral-secondary);
+}
+.legendValue {
+  color: var(--foreground-neutral-primary);
+}
+
+/* Line */
+.lineWrap {
+  position: relative;
+}
+.lineLegend {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  display: flex;
+  gap: var(--spacing-scale-15);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lineLegend li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-05);
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+.line {
+  fill: none;
+  stroke: var(--surface-brand-primary);
+  stroke-width: 1.5;
+}
+.budget {
+  fill: none;
+  stroke: var(--icon-neutral-tertiary);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.point {
+  fill: var(--surface-brand-primary);
+}
+
+/* Horizontal bars */
+.hbars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hbars li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+.hLabel {
+  width: 40px;
+  flex-shrink: 0;
+  color: var(--foreground-neutral-secondary);
+}
+.track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-control-full);
+  background: var(--surface-neutral-tertiary);
+}
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-control-full);
+  background: var(--surface-brand-primary);
+}
+.hValue {
+  width: 44px;
+  flex-shrink: 0;
+  text-align: right;
+  color: var(--foreground-neutral-primary);
+}

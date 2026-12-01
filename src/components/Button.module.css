@@ -1,0 +1,85 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-scale-05);
+  flex-shrink: 0;
+  padding: 0 var(--spacing-scale-10);
+  border-radius: var(--radius-control-full);
+  border: 0; /* only Outlined has a border in Figma (it adds 2px to the width there too) */
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, filter 0.15s;
+}
+
+/* Size */
+.md {
+  height: 32px;
+}
+.md .label {
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.28px;
+}
+.sm {
+  height: 28px;
+}
+.sm .label {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.iconOnly {
+  padding: 0;
+}
+.iconOnly.md {
+  width: 32px;
+}
+.iconOnly.sm {
+  width: 28px;
+}
+
+/* Variant */
+.main {
+  background: var(--surface-brand-primary);
+  color: var(--foreground-neutral-inverse);
+}
+.alternative {
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-secondary);
+}
+.outlined {
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  color: var(--foreground-neutral-secondary);
+}
+.ghost {
+  background: transparent;
+  color: var(--foreground-neutral-secondary);
+}
+
+/* Hover/active are not designed in Figma — subtle token-based feedback. */
+.main:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+.alternative:not(:disabled):hover,
+.ghost:not(:disabled):hover {
+  background: var(--surface-neutral-tertiary);
+}
+.outlined:not(:disabled):hover {
+  border-color: var(--border-neutral-strong);
+}
+.alternative:not(:disabled):hover {
+  filter: brightness(0.97);
+}
+
+/* Disabled */
+.button:disabled {
+  color: var(--foreground-neutral-tertiary);
+}
+.main:disabled,
+.alternative:disabled {
+  background: var(--surface-neutral-primary);
+}
+.outlined:disabled {
+  background: var(--surface-neutral-primary);
+  border-color: var(--border-neutral-secondary);
+}

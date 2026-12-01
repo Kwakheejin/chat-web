@@ -1,0 +1,29 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: var(--surface-neutral-primary);
+}
+
+.main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.systemControls {
+  position: absolute;
+  top: 20px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .systemControls {
+    position: static;
+    justify-content: flex-end;
+    padding: 12px 16px 0;
+  }
+}

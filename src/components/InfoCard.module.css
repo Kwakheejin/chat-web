@@ -1,0 +1,32 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 0;
+  height: 112px;
+  padding: var(--spacing-scale-15);
+  text-align: left;
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  color: var(--foreground-neutral-secondary);
+  transition: border-color 0.15s;
+}
+.card:not(:disabled):hover {
+  border-color: var(--border-neutral-strong);
+}
+.card:disabled {
+  background: var(--surface-neutral-primary);
+  border-color: var(--border-neutral-secondary);
+  color: var(--foreground-neutral-tertiary);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  word-break: keep-all;
+}
+.line {
+  display: block;
+}

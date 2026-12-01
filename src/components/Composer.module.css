@@ -1,0 +1,85 @@
+.composer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 158px;
+  padding: var(--spacing-scale-20) var(--spacing-scale-20) var(--spacing-scale-20) var(--spacing-scale-25);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  transition: border-color 0.15s;
+}
+.composer:focus-within {
+  border-color: var(--border-neutral-strong);
+}
+.disabled {
+  background: var(--surface-neutral-primary);
+  border-color: var(--border-neutral-secondary);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+  min-height: 0;
+  flex: 1;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 5px 0 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  word-break: keep-all; /* avoid "물어보세/요" mid-word breaks on narrow screens */
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+.input:focus-visible {
+  outline: none; /* the composer border shows focus instead */
+}
+.input::placeholder {
+  color: var(--foreground-neutral-secondary);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.actions,
+.send {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+.counter {
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* Narrow screens: attachment buttons become icon-only (label kept for screen readers). */
+@media (max-width: 520px) {
+  .composer {
+    padding-left: var(--spacing-scale-15);
+    padding-right: var(--spacing-scale-15);
+  }
+  .actions {
+    gap: 0;
+  }
+  .attach {
+    width: 28px;
+    padding: 0;
+  }
+  .attach > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

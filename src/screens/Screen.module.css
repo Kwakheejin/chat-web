@@ -1,0 +1,65 @@
+/* Shared page frame: 756px column centred in the area right of the sidebar. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0 16px;
+}
+
+.column {
+  width: 100%;
+  max-width: 756px;
+}
+
+/* Home/Search: content sits ~24%/20% from the top, disclaimer at y=790 on a 1024 viewport. */
+.centered {
+  padding-bottom: clamp(24px, 21vh, 216px);
+}
+.centered .column {
+  padding-top: clamp(64px, var(--top, 24vh), 245px);
+}
+.spacer {
+  flex: 1;
+  min-height: 32px;
+}
+
+.disclaimer {
+  color: var(--foreground-neutral-tertiary);
+  text-align: center;
+}
+
+.heading {
+  color: var(--foreground-neutral-primary);
+}
+
+.subtext {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.sectionLabel {
+  color: var(--foreground-neutral-secondary);
+}
+
+.cardRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-scale-10);
+}
+
+@media (max-width: 860px) {
+  .cardRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .centered .column {
+    padding-top: 40px;
+  }
+}

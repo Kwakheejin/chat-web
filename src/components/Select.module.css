@@ -1,0 +1,101 @@
+.root {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Trigger — Field/Select */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-05);
+  padding: 0 var(--spacing-scale-10);
+  border-radius: var(--radius-control-large);
+  border: 0; /* Figma Default has no border; Open/Disabled borders are drawn as inset shadows below */
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-tertiary);
+  white-space: nowrap;
+}
+/* Leading icon and chevron are #6A6E72 in Placeholder and Selected states (Figma). */
+.icon {
+  color: var(--icon-neutral-secondary);
+}
+.trigger.selected {
+  color: var(--foreground-neutral-secondary);
+}
+.trigger:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px var(--border-neutral-primary);
+}
+.trigger.open,
+.trigger.open:hover {
+  box-shadow: inset 0 0 0 1px var(--border-neutral-strong);
+}
+.trigger:disabled {
+  background: var(--surface-neutral-primary);
+  box-shadow: inset 0 0 0 1px var(--border-neutral-secondary);
+  color: var(--foreground-neutral-tertiary);
+}
+.trigger:disabled .icon {
+  color: var(--icon-neutral-tertiary);
+}
+
+.md.trigger {
+  height: 32px;
+}
+.md .label,
+.md.menu .item {
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.28px;
+}
+.sm.trigger {
+  height: 28px;
+}
+.sm .label,
+.sm.menu .item {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Menu — Menu/List */
+.menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 176px;
+  margin: 0;
+  padding: var(--spacing-scale-05);
+  list-style: none;
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  box-shadow: var(--elevation-raised-small);
+}
+.alignRight {
+  left: auto;
+  right: 0;
+}
+.item {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--spacing-scale-10);
+  border-radius: var(--radius-control-large);
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.md.menu .item {
+  height: 32px;
+}
+.sm.menu .item {
+  height: 28px;
+}
+.itemActive {
+  background: var(--surface-neutral-primary);
+}
+.itemSelected {
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-primary);
+}
